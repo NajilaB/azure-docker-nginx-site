@@ -1,7 +1,7 @@
 #azure-docker-nginx-site
 Azure – Docker – Nginx Website Deployment
 
-### bProject Overview
+### Project Overview
 
 ## This project demonstrates how to deploy a static website on an Azure Linux Virtual Machine using Docker and Nginx.
 
