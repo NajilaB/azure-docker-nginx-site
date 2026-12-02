@@ -1,4 +1,19 @@
 #azure-docker-nginx-site
+Azure – Docker – Nginx Website Deployment
+
+### bProject Overview
+
+## This project demonstrates how to deploy a static website on an Azure Linux Virtual Machine using Docker and Nginx.
+
+```bash
+The exercise involves transferring website files from a local machine to a remote Linux VM, configuring a Docker 
+container to serve the website through Nginx, and establishing the necessary network and firewall rules to make 
+the website accessible.
+
+The repository contains the website's HTML, CSS, JavaScript and image assets, allowing anyone to practise the 
+deployment process using their own Azure VM.
+```
+
 
 ### SUMMARY
 |1. CREATE FOLDER INSIDE VM |
