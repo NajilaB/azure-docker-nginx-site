@@ -1,1 +1,42 @@
 #azure-docker-nginx-site
+
+SUMMARY
+1.CREATE FOLDER INSIDE VM 
+2.VERIFY OWNERSHIP
+3.COPY FILES FROM LOCAL MACHINE 
+4.SETTING CONTAINER 
+
+
+### On the VM
+```bash
+sudo apt update
+sudo mkdir -p /srv/webapp03
+sudo chown $USER:$USER /srv/webapp03
+ls -ld /srv/webapp03
+```
+### On your own machine 
+```bash
+scp -r -i ~/.ssh/<key_file> ~/lanternriver-website* <user>@<vm_public_ip>:/srv/webapp03/
+```
+### On the VM
+```bash
+sudo docker run -d --name web03 -p 8084:80 -v /srv/webapp03:/usr/share/nginx/html:ro nginx
+```
+### Quick check
+```bash
+sudo docker exec web03 ls -la /usr/share/nginx/html/
+```
+### Firewall rules | Add port 8084
+```bash
+sudo ufw allow 8084/tcp
+sudo ufw status
+```
+### Testing inside VM
+```bash
+curl -I http://localhost:8084
+```
+
+```bash
+sudo docker ps | grep web03
+sudo docker update --restart unless-stopped web03
+```
